@@ -1,5 +1,7 @@
 import views.Welcome;
 
+import java.sql.SQLException;
+
 public class Main {
 
 	// This is an entry point of the project
@@ -10,7 +12,11 @@ public class Main {
 
 		do{
 			// call the welcome Screen
-			w.welcomeScreen();
+			try {
+				w.welcomeScreen();
+			} catch (SQLException e) {
+				throw new RuntimeException(e);
+			}
 		}while (true);
 
 
